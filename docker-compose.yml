@@ -11,6 +11,8 @@ services:
       dockerfile: Dockerfile
       args:
         NEXT_PUBLIC_CMS_URL: ${NEXT_PUBLIC_CMS_URL}
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://new.ativaitsolutions.com}
+        SITE_INDEXABLE: ${SITE_INDEXABLE:-false}
     container_name: ativa-next
     restart: unless-stopped
     env_file: .env

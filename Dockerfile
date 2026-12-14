@@ -17,6 +17,12 @@ COPY . .
 # if unset, so this arg is optional but kept explicit.
 ARG NEXT_PUBLIC_CMS_URL
 ENV NEXT_PUBLIC_CMS_URL=${NEXT_PUBLIC_CMS_URL}
+# Public URL of THIS site (canonical host for metadata/OG). Staging default.
+ARG NEXT_PUBLIC_SITE_URL
+ENV NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL}
+# "true" only on the production launch, so staging stays out of search.
+ARG SITE_INDEXABLE
+ENV SITE_INDEXABLE=${SITE_INDEXABLE}
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN npm run build
 
