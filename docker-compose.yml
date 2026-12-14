@@ -1,0 +1,18 @@
+# Production stack: Ativa Next.js frontend.
+# Run on the VPS from this folder:  docker compose up -d --build
+#
+# Bound to localhost only; aaPanel Nginx proxies the public domain to this port.
+# Keep 127.0.0.1 so Docker does not bypass the aaPanel/UFW firewall.
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_CMS_URL: ${NEXT_PUBLIC_CMS_URL}
+    container_name: ativa-next
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3002}:3000"

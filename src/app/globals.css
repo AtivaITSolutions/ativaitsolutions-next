@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+/*
+ * Agenzo design tokens, extracted 1:1 from the Framer project
+ * (color styles, text styles, breakpoints).
+ * Breakpoints match Framer: phone < 810px, tablet 810–1439.98px, desktop ≥ 1440px.
+ */
+@theme {
+  --breakpoint-md: 810px;
+  --breakpoint-xl: 1440px;
+
+  --font-clash: "Clash Display", "Clash Display Placeholder", sans-serif;
+  --font-inter: "Inter", "Inter Placeholder", sans-serif;
+  --font-sans: var(--font-inter);
+
+  /* Framer color styles */
+  --color-white: rgb(255, 255, 255);
+  --color-white-70: rgba(255, 255, 255, 0.7);
+  --color-white-60: rgba(255, 255, 255, 0.6);
+  --color-white-50: rgba(255, 255, 255, 0.5);
+  --color-white-30: rgba(255, 255, 255, 0.3);
+  --color-white-20: rgba(255, 255, 255, 0.2);
+  --color-white-10: rgba(255, 255, 255, 0.1);
+  --color-black: rgb(0, 0, 0);
+  --color-black-90: rgba(0, 0, 0, 0.9);
+  --color-black-70: rgba(0, 0, 0, 0.7);
+  --color-black-60: rgba(0, 0, 0, 0.6);
+  --color-black-50: rgba(0, 0, 0, 0.5);
+  --color-black-30: rgba(0, 0, 0, 0.3);
+  --color-black-20: rgba(0, 0, 0, 0.2);
+  --color-black-10: rgba(0, 0, 0, 0.1);
+  --color-black-0: rgba(0, 0, 0, 0);
+  --color-off-gray: rgb(238, 238, 238);
+  --color-pale-gray: rgb(112, 112, 112);
+  --color-dark-gray: rgb(73, 73, 73);
+  --color-dim-gray: rgb(102, 102, 102);
+  --color-gray: rgb(217, 217, 217);
+  --color-light-gray: rgba(187, 187, 187, 0.2);
+  --color-dark-black: rgb(17, 17, 17);
+  --color-light-black: rgb(20, 20, 20);
+  --color-off-black: rgb(40, 40, 40);
+  --color-off-white: rgb(242, 242, 242);
+  --color-orange: rgb(255, 167, 25);
+  --color-green: rgb(38, 252, 113);
+  --color-muted: rgb(153, 153, 153);
+  --color-silver: rgb(187, 187, 187);
+
+  /* Framer easing curves used across the template */
+  --ease-framer: cubic-bezier(0.44, 0, 0.56, 1);
+  --ease-agenzo: cubic-bezier(1, 0.06, 0.37, 0.82);
+  --ease-reveal: cubic-bezier(0.68, 0, 0.16, 0.97);
+}
+
+/* ---------- Text styles (Framer text style presets) ---------- */
+/* Naming: t-<preset name>. Responsive slots copied exactly. */
+@layer components {
+  .t-h1-278 { font-family: var(--font-clash); font-weight: 600; font-size: 75px; line-height: 62px; letter-spacing: -2.3px; color: var(--color-white); }
+  .t-h2-120 { font-family: var(--font-clash); font-weight: 600; font-size: 42px; line-height: 42px; letter-spacing: -1.92px; color: var(--color-dark-black); }
+  .t-h3-64 { font-family: var(--font-clash); font-weight: 600; font-size: 42px; line-height: 42px; letter-spacing: -1.92px; color: var(--color-dark-black); }
+  .t-h4-48 { font-family: var(--font-inter); font-weight: 600; font-size: 48px; line-height: 52px; letter-spacing: -0.96px; color: var(--color-white); }
+  .t-h5-sb { font-family: var(--font-inter); font-weight: 600; font-size: 26px; line-height: 36px; letter-spacing: -0.96px; color: var(--color-dark-black); }
+  .t-h5-med { font-family: var(--font-inter); font-weight: 500; font-size: 20px; line-height: 22px; letter-spacing: -0.96px; color: var(--color-dark-black); }
+  .t-h6-24 { font-family: var(--font-inter); font-weight: 500; font-size: 24px; line-height: 34px; letter-spacing: -0.48px; color: var(--color-white); }
+
+  .t-p12-lh16 { font-family: var(--font-inter); font-weight: 400; font-size: 12px; line-height: 16px; color: var(--color-dim-gray); }
+  .t-p12-lh12 { font-family: var(--font-inter); font-weight: 500; font-size: 12px; line-height: 12px; color: var(--color-muted); }
+  .t-p12-lh14 { font-family: var(--font-inter); font-weight: 500; font-size: 12px; line-height: 14px; color: var(--color-muted); }
+  .t-p12-lh28 { font-family: var(--font-inter); font-weight: 500; font-size: 12px; line-height: 28px; letter-spacing: -0.12px; color: var(--color-black-60); }
+  .t-p14-lh18 { font-family: var(--font-inter); font-weight: 400; font-size: 14px; line-height: 18px; color: var(--color-white-60); }
+  .t-p14-lh18-m { font-family: var(--font-inter); font-weight: 500; font-size: 14px; line-height: 18px; color: var(--color-white); }
+  .t-p14-lh20 { font-family: var(--font-inter); font-weight: 400; font-size: 14px; line-height: 20px; color: var(--color-muted); }
+  .t-p14-lh20-m { font-family: var(--font-inter); font-weight: 500; font-size: 14px; line-height: 20px; color: var(--color-dark-black); }
+  .t-p14-lh10 { font-family: var(--font-inter); font-weight: 400; font-size: 14px; line-height: 10px; color: var(--color-muted); }
+  .t-p14-lh25 { font-family: var(--font-inter); font-weight: 400; font-size: 14px; line-height: 24px; color: var(--color-muted); }
+  .t-p16-lh20 { font-family: var(--font-inter); font-weight: 400; font-size: 16px; line-height: 20px; letter-spacing: -0.16px; color: var(--color-pale-gray); }
+  .t-p16-lh20-m { font-family: var(--font-inter); font-weight: 500; font-size: 16px; line-height: 20px; color: var(--color-white-60); }
+  .t-p16-lh20-sb { font-family: var(--font-inter); font-weight: 600; font-size: 16px; line-height: 20px; color: var(--color-dark-black); }
+  .t-p16-lh24 { font-family: var(--font-inter); font-weight: 500; font-size: 16px; line-height: 24px; color: var(--color-black-50); }
+  .t-p16-lh24-sb { font-family: var(--font-inter); font-weight: 600; font-size: 16px; line-height: 24px; letter-spacing: -0.32px; color: var(--color-white); }
+  .t-p16-lh24-ls0 { font-family: var(--font-inter); font-weight: 600; font-size: 16px; line-height: 24px; color: var(--color-white); }
+  .t-p16-lh24-r { font-family: var(--font-inter); font-weight: 400; font-size: 16px; line-height: 24px; letter-spacing: -0.16px; color: var(--color-pale-gray); }
+  .t-p16-lh24-silver { font-family: var(--font-inter); font-weight: 400; font-size: 16px; line-height: 24px; color: var(--color-silver); }
+  .t-p16-lh12 { font-family: var(--font-inter); font-weight: 600; font-size: 16px; line-height: 12px; color: var(--color-dark-black); }
+  .t-p16-lh52 { font-family: var(--font-inter); font-weight: 600; font-size: 16px; line-height: 20px; letter-spacing: -0.32px; color: var(--color-white); }
+  .t-p18-lh18 { font-family: var(--font-inter); font-weight: 600; font-size: 18px; line-height: 18px; color: var(--color-dark-black); }
+  .t-p18-lh18-m { font-family: var(--font-inter); font-weight: 500; font-size: 18px; line-height: 18px; color: var(--color-white); }
+  .t-p18-clash { font-family: var(--font-clash); font-weight: 600; font-size: 18px; line-height: 18px; color: var(--color-white); }
+  .t-p18-lh28 { font-family: var(--font-inter); font-weight: 500; font-size: 18px; line-height: 28px; color: var(--color-silver); }
+  .t-p20-lh30 { font-family: var(--font-inter); font-weight: 500; font-size: 20px; line-height: 30px; letter-spacing: -0.4px; color: var(--color-black); }
+  .t-p20-lh30-ls0 { font-family: var(--font-inter); font-weight: 500; font-size: 20px; line-height: 30px; color: var(--color-white); }
+  .t-p20-lh36 { font-family: var(--font-inter); font-weight: 600; font-size: 20px; line-height: 36px; letter-spacing: -0.4px; color: var(--color-dark-black); }
+  .t-p20-lh28 { font-family: var(--font-inter); font-weight: 600; font-size: 16px; line-height: 20px; letter-spacing: -0.2px; color: var(--color-white); }
+  .t-p24-lh30 { font-family: var(--font-inter); font-weight: 500; font-size: 24px; line-height: 30px; letter-spacing: -0.24px; color: var(--color-dark-black); }
+  .t-p28-lh28 { font-family: var(--font-inter); font-weight: 600; font-size: 28px; line-height: 28px; letter-spacing: -0.84px; color: var(--color-pale-gray); }
+  .t-p28-lh30 { font-family: var(--font-inter); font-weight: 500; font-size: 28px; line-height: 30px; letter-spacing: -0.56px; color: var(--color-white); }
+
+  @media (min-width: 810px) {
+    .t-h1-278 { font-size: 156px; line-height: 130px; letter-spacing: -4.7px; }
+    .t-h2-120 { font-size: 96px; line-height: 96px; letter-spacing: -3.6px; }
+    .t-h3-64 { font-size: 51px; line-height: 51px; letter-spacing: -1.92px; }
+    .t-h5-sb { font-size: 29px; line-height: 39px; }
+    .t-h5-med { font-size: 26px; line-height: 30px; }
+  }
+  @media (min-width: 1200px) {
+    .t-h5-sb { font-size: 32px; line-height: 42px; }
+    .t-h5-med { font-size: 32px; line-height: 42px; }
+  }
+  @media (min-width: 1440px) {
+    .t-h1-278 { font-size: 278px; line-height: 232px; letter-spacing: -8.34px; }
+    .t-h2-120 { font-size: 120px; line-height: 120px; letter-spacing: -3.6px; }
+    .t-h3-64 { font-size: 64px; line-height: 64px; letter-spacing: -1.92px; }
+    .t-p20-lh28 { font-size: 20px; line-height: 28px; }
+  }
+}
+
+/* ---------- Base ---------- */
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body {
+  margin: 0;
+  background: var(--color-off-white);
+  color: var(--color-dark-black);
+  font-family: var(--font-inter);
+  font-size: 16px;
+}
+h1, h2, h3, h4, h5, h6, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+
+/* Framer "Hover Link" and "Underline Link" link styles */
+.link-hover { transition: color 0.4s var(--ease-framer); }
+.link-hover:hover { color: var(--color-dim-gray); }
+.link-underline {
+  text-decoration: underline;
+  text-decoration-color: var(--color-black);
+  text-decoration-skip-ink: none;
+  transition: text-decoration-color 0.6s var(--ease-agenzo);
+}
+.link-underline:hover { text-decoration-color: transparent; }
+
+@keyframes ticker-left { from { transform: translateX(0); } to { transform: translateX(var(--ticker-shift)); } }
+@keyframes ticker-right { from { transform: translateX(var(--ticker-shift)); } to { transform: translateX(0); } }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* ---------- Blog article body (Payload bodyHtml / rich text) ----------
+ * Styles the imported WordPress HTML to sit inside the template's editorial
+ * look, reusing the existing tokens and type scale. Scoped to .article-html so
+ * it never affects the rest of the UI. */
+.article-html { font-family: var(--font-inter); color: var(--color-black-70); font-size: 16px; line-height: 24px; letter-spacing: -0.16px; width: 100%; }
+.article-html > *:first-child { margin-top: 0; }
+.article-html p { margin: 0 0 24px; }
+.article-html h1, .article-html h2, .article-html h3,
+.article-html h4, .article-html h5, .article-html h6 {
+  font-family: var(--font-clash); font-weight: 600; color: var(--color-dark-black);
+  letter-spacing: -0.48px; margin: 48px 0 20px; line-height: 1.1;
+}
+.article-html h2 { font-size: 34px; }
+.article-html h3 { font-size: 28px; }
+.article-html h4 { font-size: 24px; line-height: 34px; font-family: var(--font-inter); }
+.article-html h5, .article-html h6 { font-size: 20px; line-height: 30px; font-family: var(--font-inter); }
+.article-html a { color: var(--color-dark-black); text-decoration: underline; text-decoration-color: var(--color-black-30); text-underline-offset: 3px; transition: text-decoration-color 0.4s var(--ease-framer); }
+.article-html a:hover { text-decoration-color: var(--color-green); }
+.article-html strong, .article-html b { color: var(--color-dark-black); font-weight: 600; }
+.article-html ul, .article-html ol { margin: 0 0 24px; padding-left: 24px; }
+.article-html li { margin: 0 0 10px; }
+.article-html ul li { list-style: disc; }
+.article-html ol li { list-style: decimal; }
+.article-html blockquote {
+  margin: 32px 0; padding: 4px 0 4px 24px; border-left: 2px solid var(--color-green);
+  font-family: var(--font-clash); font-size: 22px; line-height: 30px; color: var(--color-dark-black);
+}
+.article-html img, .article-html video, .article-html iframe { max-width: 100%; height: auto; border-radius: 16px; margin: 32px 0; display: block; }
+.article-html figure { margin: 32px 0; }
+.article-html figcaption { font-size: 14px; line-height: 20px; color: var(--color-muted); margin-top: 10px; }
+.article-html hr { border: 0; border-top: 1px solid var(--color-black-10); margin: 40px 0; }
+.article-html table { width: 100%; border-collapse: collapse; margin: 32px 0; font-size: 15px; }
+.article-html th, .article-html td { border: 1px solid var(--color-black-10); padding: 12px; text-align: left; }
+.article-html th { background: var(--color-off-white); color: var(--color-dark-black); font-weight: 600; }
