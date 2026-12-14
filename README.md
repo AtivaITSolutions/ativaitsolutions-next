@@ -1,6 +1,6 @@
-# Agenzo: Next.js port of the Framer site
+# Ativa: Next.js port of the Framer site
 
-A Next.js 16 + Tailwind CSS 4 + Motion (Framer Motion) rebuild of the full **Agenzo** site. Every value comes straight from the Framer project through the Framer MCP: layer sizes, padding, gaps, color styles, text styles, breakpoints, appear/hover/scroll effects, springs and easings.
+A Next.js 16 + Tailwind CSS 4 + Motion (Framer Motion) rebuild of the full **Ativa** site. Every value comes straight from the Framer project through the Framer MCP: layer sizes, padding, gaps, color styles, text styles, breakpoints, appear/hover/scroll effects, springs and easings.
 
 ## Run
 
