@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * Agenzo design tokens, extracted 1:1 from the Framer project
+ * Design tokens, extracted 1:1 from the Framer project
  * (color styles, text styles, breakpoints).
  * Breakpoints match Framer: phone < 810px, tablet 810–1439.98px, desktop ≥ 1440px.
  */
@@ -47,7 +47,7 @@
 
   /* Framer easing curves used across the template */
   --ease-framer: cubic-bezier(0.44, 0, 0.56, 1);
-  --ease-agenzo: cubic-bezier(1, 0.06, 0.37, 0.82);
+  --ease-brand: cubic-bezier(1, 0.06, 0.37, 0.82);
   --ease-reveal: cubic-bezier(0.68, 0, 0.16, 0.97);
 }
 
@@ -132,7 +132,7 @@ a { color: inherit; text-decoration: none; }
   text-decoration: underline;
   text-decoration-color: var(--color-black);
   text-decoration-skip-ink: none;
-  transition: text-decoration-color 0.6s var(--ease-agenzo);
+  transition: text-decoration-color 0.6s var(--ease-brand);
 }
 .link-underline:hover { text-decoration-color: transparent; }
 

@@ -18,7 +18,7 @@ export function FormButton({ status, label = "Send Message" }: { status: Status;
       type="submit"
       disabled={status === "pending"}
       className={`group flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-[100px] p-[22px] select-none ${bg}`}
-      style={{ transition: "background-color 0.4s var(--ease-agenzo)" }}
+      style={{ transition: "background-color 0.4s var(--ease-brand)" }}
     >
       {status === "pending" ? (
         <motion.span

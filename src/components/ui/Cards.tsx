@@ -66,7 +66,7 @@ export function AboutCard() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ type: "tween", ease: ease.agenzo, duration: 0.4 }}
+          transition={{ type: "tween", ease: ease.brand, duration: 0.4 }}
         />
       </AnimatePresence>
 

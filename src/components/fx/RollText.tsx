@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 
 /**
- * Agenzo "text roll" hover used on buttons and nav links.
+ * "Text roll" hover used on buttons and nav links.
  * Framer stacks two copies of the label; on hover the stack shifts up so the
  * second copy replaces the first. `distance` = line height + gap between copies
  * (e.g. Header Nav 28px, Primary Button 29px, Pricing Button 44px).
@@ -13,7 +13,7 @@ export function RollText({
   distance,
   className = "",
   duration = 0.4,
-  ease = "var(--ease-agenzo)",
+  ease = "var(--ease-brand)",
   style,
 }: {
   children: string;

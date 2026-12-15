@@ -18,7 +18,7 @@ const inView = {
 /**
  * Shared closing CTA band (dark, green glow) used on the Founder, Refer & Earn
  * and Knowledge Base pages. Mirrors the "Ready to take your digital presence to
- * the next level?" block from the live site, rebuilt in the Agenzo style.
+ * the next level?" block from the live site, rebuilt in the template style.
  */
 export function ContactCta({
   caption = "Let's talk",

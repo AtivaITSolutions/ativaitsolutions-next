@@ -47,7 +47,7 @@ function LogoSlot({ file }: { file: string }) {
           initial={{ opacity: 0, y: 14, scale: 0.94 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: -14, scale: 0.94 }}
-          transition={{ type: "tween", ease: ease.agenzo, duration: 0.55 }}
+          transition={{ type: "tween", ease: ease.brand, duration: 0.55 }}
         />
       </AnimatePresence>
     </div>

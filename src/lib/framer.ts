@@ -11,10 +11,10 @@ export function asset(id: string) {
   return `https://framerusercontent.com/assets/${id}`;
 }
 
-/** Framer cubic-bezier easings used in the Agenzo template. */
+/** Framer cubic-bezier easings used across the site. */
 export const ease = {
   framer: [0.44, 0, 0.56, 1] as const,
-  agenzo: [1, 0.06, 0.37, 0.82] as const,
+  brand: [1, 0.06, 0.37, 0.82] as const,
   reveal: [0.68, 0, 0.16, 0.97] as const,
   slideIn: [0.68, 0, 0, 0.99] as const,
   card: [0.87, -0.01, 0, 0.99] as const,

@@ -41,7 +41,7 @@ function FilterTabs({ active, onChange }: { active: Filter; onChange: (f: Filter
 }
 
 /**
- * Renders any number of projects in the Agenzo rhythm: repeating blocks of a
+ * Renders any number of projects in the template rhythm: repeating blocks of a
  * 2fr/1fr feature row followed by a 3-up row, so the layout scales with the
  * filtered count instead of being fixed to 7 items.
  */

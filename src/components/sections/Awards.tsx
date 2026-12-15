@@ -37,7 +37,7 @@ const AWARDS = [
   },
 ];
 
-const t04 = { type: "tween" as const, ease: ease.agenzo as unknown as [number, number, number, number], duration: 0.4 };
+const t04 = { type: "tween" as const, ease: ease.brand as unknown as [number, number, number, number], duration: 0.4 };
 
 /** Framer "Award Card" (ZskFEEHij): accordion row, first one open. */
 function AwardCard({ a, open, onToggle }: { a: (typeof AWARDS)[number]; open: boolean; onToggle: () => void }) {
