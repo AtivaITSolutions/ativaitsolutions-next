@@ -89,7 +89,7 @@ export function About() {
                 {[
                   { text: "                  At Ativa, we bring together engineers, designers, strategists and marketers " },
                   {
-                    text: "to craft bold, thoughtful digital experiences — built with care, shipped with precision, and measured by results.",
+                    text: "to craft bold, thoughtful digital experiences, built with care, shipped with precision, and measured by results.",
                     className: "text-black-50",
                   },
                 ]}
