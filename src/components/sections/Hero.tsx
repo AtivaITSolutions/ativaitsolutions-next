@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { asset, img, springPhys } from "@/lib/framer";
+import { img, springPhys } from "@/lib/framer";
 import { PrimaryButton, SecondaryButton } from "@/components/ui/Buttons";
 import { ScrollBar } from "@/components/ui/Bits";
 import { Ticker } from "@/components/fx/Ticker";
@@ -18,16 +18,19 @@ export function Hero() {
       id="hero"
       className="relative flex w-full max-w-[1920px] flex-col items-center gap-[60px] overflow-hidden bg-off-white px-[15px] pt-[178px] pb-[60px] md:px-[30px] xl:px-[60px]"
     >
-      {/* Background video + 50% black overlay */}
+      {/* Background video (optimized, served statically from /public) + 50% black overlay.
+          Poster shows instantly; static files support HTTP range requests + caching, so playback is smooth. */}
       <video
         className="absolute inset-0 h-full w-full object-cover"
-        src={asset("njU7dKvHk1dQSfwrb9rtn0GzSvM.mp4")}
-        poster={img("ctCMfaJ7W97DwXhjHokcBuxuf4.png")}
+        poster="/ativa-hero.webp?v=1"
         autoPlay
         muted
         loop
         playsInline
-      />
+        preload="auto"
+      >
+        <source src="/ativa-hero.mp4?v=1" type="video/mp4" />
+      </video>
       <div className="absolute inset-0 bg-black-50" />
 
       <div className="relative flex w-full flex-col items-start overflow-hidden">

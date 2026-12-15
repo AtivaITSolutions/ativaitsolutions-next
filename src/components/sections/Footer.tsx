@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CaretUp } from "@phosphor-icons/react";
 import { RollText } from "@/components/fx/RollText";
 import { Caption, SocialIcon } from "@/components/ui/Bits";
@@ -91,6 +91,109 @@ function FooterNav({ label, href }: { label: string; href: string }) {
         {label}
       </RollText>
     </Link>
+  );
+}
+
+/**
+ * Per-character hover-taper wordmark, replicating the Framer "Hovertext" component.
+ * Each letter reacts to the cursor near it: the hovered glyph (and up to TAPER
+ * neighbours on each side) scale up, gain weight, and shift colour, with the
+ * falloff linear in distance and the change smoothed by a CSS transition.
+ * Colours are reversed from the reference (black bg / white hover) for our white
+ * footer: letters idle in light grey and fill to near-black on hover.
+ */
+const HOVER = {
+  base: [199, 199, 199] as const, // idle light grey
+  hover: [17, 17, 17] as const, // --color-dark-black
+  taper: 4, // how many neighbours on each side react (wider = smoother wave)
+  scale: 1.12,
+  duration: 0.4, // longer = smoother ease
+  ease: "var(--ease-framer, cubic-bezier(0.22, 1, 0.36, 1))",
+  wordSpacing: 0.22, // em
+};
+
+function mix(a: readonly number[], b: readonly number[], t: number) {
+  const c = (i: number) => Math.round(a[i] + (b[i] - a[i]) * t);
+  return `rgb(${c(0)}, ${c(1)}, ${c(2)})`;
+}
+
+function HoverText({ text, className }: { text: string; className?: string }) {
+  const [hovered, setHovered] = useState<number | null>(null);
+  const ref = useRef<HTMLSpanElement>(null);
+
+  // Auto-fit: scale the font-size so the wordmark spans its container's full
+  // width edge-to-edge on every screen size. Measured, not guessed, so it always
+  // "touches" both sides however long the text is.
+  useEffect(() => {
+    const el = ref.current;
+    const parent = el?.parentElement;
+    if (!el || !parent) return;
+    const fit = () => {
+      el.style.fontSize = ""; // fall back to the CSS clamp to get a stable base
+      const cw = parent.clientWidth;
+      const base = parseFloat(getComputedStyle(el).fontSize);
+      const w = el.getBoundingClientRect().width;
+      if (cw > 0 && w > 0) el.style.fontSize = `${((base * cw) / w) * 0.99}px`;
+    };
+    fit();
+    // Run again next frame in case layout/fonts weren't settled on mount.
+    const raf = requestAnimationFrame(fit);
+    const ro = new ResizeObserver(fit);
+    ro.observe(parent);
+    window.addEventListener("resize", fit);
+    // Re-fit once the Clash web font has loaded (its metrics change the width).
+    document.fonts?.ready?.then(fit).catch(() => {});
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      window.removeEventListener("resize", fit);
+    };
+  }, [text]);
+
+  // Split into words, then letters, keeping a continuous global index (a space
+  // gap consumes one index so neighbouring words still taper into each other).
+  let gi = 0;
+  const words = text.split(" ").map((word) => {
+    const letters = word.split("").map((ch) => ({ ch, idx: gi++ }));
+    gi++; // space gap
+    return letters;
+  });
+
+  return (
+    <span ref={ref} className={`inline-block whitespace-nowrap ${className ?? ""}`} aria-label={text}>
+      {words.map((letters, wi) => (
+        <span
+          key={wi}
+          className="inline-block whitespace-nowrap"
+          style={{ marginRight: wi < words.length - 1 ? `${HOVER.wordSpacing}em` : undefined }}
+        >
+          {letters.map(({ ch, idx }) => {
+            let t = 0;
+            if (hovered !== null) {
+              const d = Math.abs(idx - hovered);
+              if (d <= HOVER.taper) t = 1 - d / HOVER.taper;
+            }
+            return (
+              <span
+                key={idx}
+                aria-hidden
+                onMouseEnter={() => setHovered(idx)}
+                onMouseLeave={() => setHovered(null)}
+                style={{
+                  display: "inline-block",
+                  color: mix(HOVER.base, HOVER.hover, t),
+                  transform: `scale(${1 + (HOVER.scale - 1) * t})`,
+                  transformOrigin: "center bottom",
+                  transition: `transform ${HOVER.duration}s ${HOVER.ease}, color ${HOVER.duration}s ${HOVER.ease}`,
+                }}
+              >
+                {ch}
+              </span>
+            );
+          })}
+        </span>
+      ))}
+    </span>
   );
 }
 
@@ -190,13 +293,20 @@ export function Footer() {
           </div>
         </div>
 
-        <div ref={wordRef} className="flex w-full items-start justify-center">
-          <motion.p
+        {/* Wordmark fills the card left-to-right and down to the bottom, with a
+            small uniform breathing gap on all three sides. Negative margins cancel
+            the card's own padding; the px/pb here set the gap the text sits inside. */}
+        <div
+          ref={wordRef}
+          // className="-mx-[15px] -mb-[70px] mt-2 flex items-end px-6 pb-7 md:-mx-[30px] xl:-mr-11 xl:-ml-[52px]"
+          className="mx-auto -mb-[70px] mt-2 flex items-end px-6 pb-7"
+        >
+          <motion.div
             style={{ y: wy }}
-            className="font-[family-name:var(--font-clash)] text-[86px] leading-[60px] font-semibold tracking-[-2.75px] whitespace-nowrap text-dark-black md:text-[190px] md:leading-[127px] md:tracking-[-5.71px] xl:text-[338px] xl:leading-[226px] xl:tracking-[-10.14px]"
+            className="w-full text-center font-[family-name:var(--font-clash)] text-[clamp(28px,11vw,220px)] leading-[0.78] font-semibold tracking-[-0.045em] text-dark-black"
           >
-            Ativa
-          </motion.p>
+            <HoverText text="Ativa IT Solutions" />
+          </motion.div>
         </div>
       </div>
     </motion.footer>

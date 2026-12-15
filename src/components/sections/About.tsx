@@ -121,7 +121,7 @@ export function About() {
               </div>
             </div>
 
-            <div className="flex w-full flex-col items-stretch overflow-clip md:flex-row">
+            <div className="flex w-full flex-col items-stretch gap-3 overflow-clip md:flex-row">
               {/* Stats card */}
               <motion.div
                 className="flex h-[445px] w-full flex-col items-start justify-between gap-[60px] overflow-hidden rounded-3xl bg-white px-4 pt-3.5 pb-[21px] md:h-auto md:flex-1"
