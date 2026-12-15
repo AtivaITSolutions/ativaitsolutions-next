@@ -14,6 +14,12 @@ type Props = {
   delay?: number;
   /** Per-word stagger (Framer style.transition.delay) */
   stagger?: number;
+  /**
+   * When words animate in. "inView" (default) reveals on scroll into view;
+   * "mount" reveals immediately on mount — use inside overlays/menus where the
+   * element isn't reliably seen by the IntersectionObserver.
+   */
+  trigger?: "inView" | "mount";
 };
 
 /**
@@ -21,7 +27,8 @@ type Props = {
  * Each word starts at opacity 0, y 50px, rotateX 20deg, skew 10deg/5deg,
  * and springs in (duration 1s, bounce 0.2).
  */
-export function WordReveal({ as: Tag = "p", className, children, delay = 0.2, stagger = 0.05 }: Props) {
+export function WordReveal({ as: Tag = "p", className, children, delay = 0.2, stagger = 0.05, trigger = "inView" }: Props) {
+  const shown = { opacity: 1, y: 0, rotateX: 0, skewX: 0, skewY: 0 };
   const segments: Segment[] = typeof children === "string" ? [{ text: children }] : children;
   let index = 0;
   const nodes: ReactNode[] = [];
@@ -39,8 +46,9 @@ export function WordReveal({ as: Tag = "p", className, children, delay = 0.2, st
           className={`inline-block will-change-transform ${seg.className ?? ""}`}
           style={{ transformPerspective: 1200 }}
           initial={{ opacity: 0, y: 50, rotateX: 20, skewX: 10, skewY: 5 }}
-          whileInView={{ opacity: 1, y: 0, rotateX: 0, skewX: 0, skewY: 0 }}
-          viewport={{ once: true, amount: 0 }}
+          {...(trigger === "mount"
+            ? { animate: shown }
+            : { whileInView: shown, viewport: { once: true, amount: 0 } })}
           transition={{ type: "spring", duration: 1, bounce: 0.2, delay: d }}
         >
           {w}

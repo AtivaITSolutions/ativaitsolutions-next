@@ -124,7 +124,7 @@ export function Pricing() {
   const [yearly, setYearly] = useState(false);
   return (
     <section id="pricing" className="flex w-full max-w-[1920px] items-center overflow-hidden px-3">
-      <div className="flex w-full flex-col items-start gap-[78px] overflow-hidden rounded-3xl bg-black px-[15px] py-[120px] md:px-[30px] md:py-[150px] xl:px-12 xl:py-[108px]">
+      <div data-nav-dark className="flex w-full flex-col items-start gap-[78px] overflow-hidden rounded-3xl bg-black px-[15px] py-[120px] md:px-[30px] md:py-[150px] xl:px-12 xl:py-[108px]">
         <div className="flex w-full flex-col items-start gap-10 md:gap-[30px] xl:flex-row xl:items-center xl:gap-0">
           <div className="flex w-full flex-1 flex-col items-start gap-3 xl:gap-[60px]">
             <Caption dot="var(--color-off-gray)" color="var(--color-off-gray)">

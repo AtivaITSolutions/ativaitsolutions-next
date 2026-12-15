@@ -70,7 +70,7 @@ export function LegalPage({ title, heroPadX, blocks }: { title: string; heroPadX
                   <p className="t-p16-lh24-r w-full text-black-70">
                     {b.contact}{" "}
                     <a href="mailto:info@ativaitsolutions.com" className="link-underline text-black">
-                      sayhi@agenza.com
+                      info@ativaitsolutions.com
                     </a>
                   </p>
                 ) : null}
@@ -101,7 +101,7 @@ export const TERMS: LegalBlock[] = [
   {
     caption: "Use of Our Content",
     paragraphs: [
-      "All materials, designs, images, logos, copywriting, videos, and other creative assets are on this website are the sole intellectual properties of Agenza, unless otherwise credited. These works are protected by copyright, trademarks, and other applicable intellectuals  property laws. Unauthorized use—including copying, distributing or repurposing content for commercial or personal gain—is strictly prohibited without prior written consent.",
+      "All materials, designs, images, logos, copywriting, videos, and other creative assets are on this website are the sole intellectual properties of Ativa IT Solutions, unless otherwise credited. These works are protected by copyright, trademarks, and other applicable intellectuals  property laws. Unauthorized use—including copying, distributing or repurposing content for commercial or personal gain—is strictly prohibited without prior written consent.",
     ],
     points: [
       "All website content is owned by our agency.",

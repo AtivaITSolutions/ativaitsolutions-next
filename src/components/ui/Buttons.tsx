@@ -147,11 +147,11 @@ export function MenuCTA({
   const label = variant === "meet" ? "Meet" : "Menu";
   const inner = (
     <>
-      <RollText className="t-p16-lh24-ls0" style={{ color }} lineHeight={24} distance={66}>
+      <RollText className="t-p16-lh24-ls0" style={{ color, transition: "color 0.3s ease" }} lineHeight={24} distance={66}>
         {label}
       </RollText>
       {variant === "meet" ? (
-        <ChatText size={24} color={color} weight="light" />
+        <ChatText size={24} color={color} weight="light" style={{ transition: "color 0.3s ease" }} />
       ) : (
         <span className="relative block h-4 w-[18px]" aria-hidden>
           {/* five 4px dots (Framer "Icon" frame) */}
@@ -162,13 +162,18 @@ export function MenuCTA({
             [0, 12],
             [14, 12],
           ].map(([l, t], i) => (
-            <span key={i} className="absolute h-1 w-1 rounded-full" style={{ left: l, top: t, background: color }} />
+            <span
+              key={i}
+              className="absolute h-1 w-1 rounded-full transition-colors duration-300"
+              style={{ left: l, top: t, background: color }}
+            />
           ))}
         </span>
       )}
     </>
   );
-  const cls = "group inline-flex items-center gap-5 overflow-hidden rounded-[100px] px-7 py-4";
+  const cls =
+    "group inline-flex items-center gap-5 overflow-hidden rounded-[100px] px-7 py-4 [transition:border-color_0.3s_ease]";
   return variant === "meet" ? (
     <Link href="/contact" className={cls} style={{ border }}>
       {inner}

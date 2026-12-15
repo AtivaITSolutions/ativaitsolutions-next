@@ -35,7 +35,7 @@ function ProcessCard({ s, active }: { s: (typeof STEPS)[number]; active: boolean
         animate={show}
         transition={cardT}
       >
-        Agenza
+        Ativa
       </motion.p>
       <motion.div className="absolute right-0 bottom-0 h-[760px] w-full rounded-3xl bg-black-70" animate={show} transition={cardT} />
       <motion.div

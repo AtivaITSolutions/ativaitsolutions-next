@@ -112,7 +112,7 @@ export function OurProducts() {
 
   return (
     <section className="flex w-full max-w-[1920px] flex-col items-center overflow-hidden px-3 pt-[120px] md:pt-0">
-      <div className="relative flex w-full flex-col items-center overflow-hidden rounded-3xl bg-black">
+      <div data-nav-dark className="relative flex w-full flex-col items-center overflow-hidden rounded-3xl bg-black">
         <div className="relative isolate flex w-full flex-col items-center gap-16 px-[15px] py-[108px] md:px-[30px] md:py-[150px] xl:px-12 xl:py-[108px]">
           {/* Heading row */}
           <div className="flex w-full flex-col items-start gap-[30px] md:gap-3 xl:flex-row xl:items-center xl:justify-between xl:gap-0">

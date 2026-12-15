@@ -16,6 +16,7 @@ export function Hero() {
   return (
     <section
       id="hero"
+      data-nav-dark
       className="relative flex w-full max-w-[1920px] flex-col items-center gap-[60px] overflow-hidden bg-off-white px-[15px] pt-[178px] pb-[60px] md:px-[30px] xl:px-[60px]"
     >
       {/* Background video (optimized, served statically from /public) + 50% black overlay.

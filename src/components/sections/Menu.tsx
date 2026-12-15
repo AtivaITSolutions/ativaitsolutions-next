@@ -55,7 +55,7 @@ export function Menu({ onClose }: { onClose: () => void }) {
             <div key={label} className="flex w-full items-center gap-2.5 overflow-hidden">
               <motion.div className="w-full" initial={{ y: 160 }} animate={{ y: 0 }} transition={s200(d)}>
                 <Link href={href} onClick={onClose} className="flex justify-center">
-                  <WordReveal as="h3" className="t-h3-64 text-black">
+                  <WordReveal as="h3" className="t-h3-64 text-black" trigger="mount" delay={d}>
                     {label}
                   </WordReveal>
                 </Link>
@@ -71,7 +71,7 @@ export function Menu({ onClose }: { onClose: () => void }) {
           transition={s200(0.4)}
         >
           <div className="z-[1] flex w-full flex-col items-center gap-2.5">
-            <p className="t-p12-lh16 text-black">© 2025 Agenza Studio</p>
+            <p className="t-p12-lh16 text-black">© 2026 Ativa IT Solutions. All Rights Reserved.</p>
             <div className="flex w-full items-center justify-center gap-[22px] overflow-hidden">
               {SOCIAL_LINKS.map((s) => (
                 <a key={s.key} href={s.href} target="_blank" rel="noreferrer" className="t-p14-lh20 link-hover text-black">
@@ -79,8 +79,8 @@ export function Menu({ onClose }: { onClose: () => void }) {
                 </a>
               ))}
             </div>
-            <a href="mailto:sayhi@agenza.com" target="_blank" rel="noreferrer" className="t-p14-lh20 link-underline text-black">
-              Email: sayhi@agenza.com
+            <a href="mailto:info@ativaitsolutions.com" target="_blank" rel="noreferrer" className="t-p14-lh20 link-underline text-black">
+              Email: info@ativaitsolutions.com
             </a>
           </div>
         </motion.div>

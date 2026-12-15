@@ -198,7 +198,10 @@ export function ContactBody() {
 export function Contact() {
   return (
     <section className="flex w-full max-w-[1920px] flex-col items-center overflow-hidden px-3 pt-[108px] md:flex-row">
-      <div className="relative flex w-full flex-col items-center gap-16 overflow-hidden rounded-3xl px-[15px] py-[120px] md:px-[30px] md:py-[150px] xl:px-12 xl:py-[216px]">
+      <div
+        data-nav-dark
+        className="relative flex w-full flex-col items-center gap-16 overflow-hidden rounded-3xl px-[15px] py-[120px] md:px-[30px] md:py-[150px] xl:px-12 xl:py-[216px]"
+      >
         <div className="absolute inset-0 z-0 overflow-hidden rounded-3xl bg-black" />
 
         <ContactBody />
