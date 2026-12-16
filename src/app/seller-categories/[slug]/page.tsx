@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Shell } from "@/components/sections/Shell";
 import { SellerCategoryDetail } from "@/components/sections/inner/SellerCategoryDetail";
-import { TextTicker } from "@/components/sections/TextTicker";
 import { getSellerCategories, getSellerCategory, getSellerCategorySlugs } from "@/lib/seller-categories-cms";
 import { getRelatedCategories } from "@/lib/seller-categories";
 
@@ -36,7 +35,6 @@ export default async function SellerCategoryPage({ params }: { params: Promise<{
   return (
     <Shell template="inner">
       <SellerCategoryDetail cat={cat} related={getRelatedCategories(all, cat)} />
-      <TextTicker />
     </Shell>
   );
 }

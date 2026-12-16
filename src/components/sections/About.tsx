@@ -64,8 +64,8 @@ export function About() {
             <WordReveal as="h3" className="t-h3-64 w-full max-w-[656px] flex-1 md:max-w-[470px] xl:max-w-[656px]">
               The Minds Behind the Work
             </WordReveal>
-            {/* 2x2 grid of fixed-size icons so they stay perfect circles and never get squeezed by the heading */}
-            <div className="grid w-fit shrink-0 grid-cols-2 gap-2.5">
+            {/* Fixed-size icons: 2x2 on phone/tablet, a single horizontal row on large screens. Always perfect circles, never squeezed by the heading. */}
+            <div className="grid w-fit shrink-0 grid-cols-2 gap-2.5 xl:grid-cols-4">
               {SOCIAL_LINKS.map((s) => (
                 <SocialIcon key={s.key} icon={s.key} href={s.href} variant="light" size={52} />
               ))}
@@ -154,7 +154,7 @@ export function About() {
                     ))}
                   </Ticker>
                 </div>
-                <PricingButton href="/#pricing" variant="tertiary" className="w-full">
+                <PricingButton href="/pricing" variant="tertiary" className="w-full">
                   Choose Plan
                 </PricingButton>
               </motion.div>

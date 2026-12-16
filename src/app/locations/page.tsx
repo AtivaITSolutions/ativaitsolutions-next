@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Shell } from "@/components/sections/Shell";
 import { LocationDirectory } from "@/components/sections/inner/LocationDirectory";
 import { Faq } from "@/components/sections/Faq";
-import { TextTicker } from "@/components/sections/TextTicker";
 import { getLocations } from "@/lib/locations-cms";
 
 export const metadata: Metadata = {
@@ -25,7 +24,6 @@ export default async function LocationsPage() {
     <Shell template="inner">
       <LocationDirectory locations={locations} />
       <Faq items={DIRECTORY_FAQS} caption="Your questions, answered" title="Local SEO FAQs" />
-      <TextTicker />
     </Shell>
   );
 }

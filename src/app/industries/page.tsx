@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Shell } from "@/components/sections/Shell";
 import { IndustryDirectory } from "@/components/sections/inner/IndustryDirectory";
 import { Faq } from "@/components/sections/Faq";
-import { TextTicker } from "@/components/sections/TextTicker";
 import { getIndustries } from "@/lib/industries-cms";
 
 export const metadata: Metadata = {
@@ -25,7 +24,6 @@ export default async function IndustriesPage() {
     <Shell template="inner">
       <IndustryDirectory industries={industries} />
       <Faq items={DIRECTORY_FAQS} caption="Your questions, answered" title="Industry FAQs" />
-      <TextTicker />
     </Shell>
   );
 }

@@ -10,6 +10,7 @@ export function ContactHero() {
   return (
     <section
       id="hero"
+      data-nav-dark
       className="relative flex w-full max-w-[1920px] flex-col items-center overflow-hidden bg-off-white px-5 pt-[178px] pb-[108px] md:px-[30px] xl:px-[60px]"
     >
       <video

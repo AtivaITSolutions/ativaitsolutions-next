@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Shell } from "@/components/sections/Shell";
 import { ServiceDetail } from "@/components/sections/inner/ServiceDetail";
-import { TextTicker } from "@/components/sections/TextTicker";
 import { getRelatedServices, getService, services } from "@/data/services";
 
 /**
@@ -31,7 +30,6 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   return (
     <Shell template="inner">
       <ServiceDetail s={s} others={getRelatedServices(s)} />
-      <TextTicker />
     </Shell>
   );
 }

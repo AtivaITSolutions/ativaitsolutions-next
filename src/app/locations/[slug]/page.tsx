@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Shell } from "@/components/sections/Shell";
 import { LocationDetail } from "@/components/sections/inner/LocationDetail";
-import { TextTicker } from "@/components/sections/TextTicker";
 import { getLocation, getLocations, getLocationSlugs } from "@/lib/locations-cms";
 import { getNearbyLocations } from "@/lib/locations";
 
@@ -36,7 +35,6 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
   return (
     <Shell template="inner">
       <LocationDetail l={l} nearby={getNearbyLocations(all, l)} />
-      <TextTicker />
     </Shell>
   );
 }

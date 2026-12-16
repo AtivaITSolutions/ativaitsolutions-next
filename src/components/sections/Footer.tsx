@@ -7,6 +7,7 @@ import { CaretUp } from "@phosphor-icons/react";
 import { RollText } from "@/components/fx/RollText";
 import { Caption, SocialIcon } from "@/components/ui/Bits";
 import { SOCIAL_LINKS } from "@/data/social";
+import { TextTicker } from "@/components/sections/TextTicker";
 
 /** Clean, compact flag SVGs (3:2). Rendered small with a rounded border. */
 function IndiaFlag() {
@@ -61,6 +62,7 @@ const NAV = [
   ["Studio", "/about-us"],
   ["Services", "/services"],
   ["Projects", "/project"],
+  ["Pricing", "/pricing"],
 ];
 
 const NAV_DISCOVER = [
@@ -218,8 +220,13 @@ export function Footer() {
   const wy = useSpring(useTransform(wp, [0, 1], [200, 0]), { stiffness: 400, damping: 60, mass: 1 });
 
   return (
-    <motion.footer ref={ref} style={{ y }} className="relative z-[1] flex w-full max-w-[1920px] items-center justify-center overflow-hidden p-3">
-      <div className="flex w-full flex-col items-start gap-10 overflow-hidden rounded-3xl bg-white px-[15px] pt-[108px] pb-[70px] md:px-[30px] xl:pr-11 xl:pl-[52px]">
+    <motion.footer ref={ref} style={{ y }} className="relative z-[1] flex w-full max-w-[1920px] flex-col items-center justify-center p-3 pt-[60px] md:pt-[84px]">
+      {/* "Contact Us" marquee tucked BEHIND the footer card: it peeks above the
+          card's top edge and the card (z-1) covers its lower half. */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 z-0 flex w-full justify-center overflow-hidden px-3">
+        <TextTicker />
+      </div>
+      <div className="relative z-[1] flex w-full flex-col items-start gap-10 overflow-hidden rounded-3xl bg-white px-[15px] pt-[108px] pb-[70px] md:px-[30px] xl:pr-11 xl:pl-[52px]">
         <div className="z-[1] flex w-full flex-col items-start gap-20 overflow-hidden">
           <div className="flex w-full flex-col items-start gap-[60px] overflow-hidden xl:flex-row xl:justify-between xl:gap-10">
             <div className="flex w-full max-w-[432px] flex-1 flex-col items-start gap-6">

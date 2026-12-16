@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Shell } from "@/components/sections/Shell";
 import { SellerCategoryDirectory } from "@/components/sections/inner/SellerCategoryDirectory";
 import { Faq } from "@/components/sections/Faq";
-import { TextTicker } from "@/components/sections/TextTicker";
 import { getSellerCategories } from "@/lib/seller-categories-cms";
 
 export const metadata: Metadata = {
@@ -25,7 +24,6 @@ export default async function SellerCategoriesPage() {
     <Shell template="inner">
       <SellerCategoryDirectory categories={categories} />
       <Faq items={DIRECTORY_FAQS} caption="Your questions, answered" title="Seller Category FAQs" />
-      <TextTicker />
     </Shell>
   );
 }

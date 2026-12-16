@@ -5,7 +5,6 @@ import { ServicesList } from "@/components/sections/inner/ServiceCards";
 import { Process } from "@/components/sections/Process";
 import { Pricing } from "@/components/sections/Pricing";
 import { Faq } from "@/components/sections/Faq";
-import { TextTicker } from "@/components/sections/TextTicker";
 
 export const metadata: Metadata = { title: "Services - Ativa IT Solutions" };
 
@@ -18,7 +17,6 @@ export default function ServicesPage() {
       <Process />
       <Pricing />
       <Faq />
-      <TextTicker />
     </Shell>
   );
 }

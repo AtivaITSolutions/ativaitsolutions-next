@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Shell } from "@/components/sections/Shell";
 import { IndustryDetail } from "@/components/sections/inner/IndustryDetail";
-import { TextTicker } from "@/components/sections/TextTicker";
 import { getIndustries, getIndustry, getIndustryPaths } from "@/lib/industries-cms";
 import { getRelatedIndustries } from "@/lib/industries";
 
@@ -33,7 +32,6 @@ export default async function SubIndustryPage({ params }: { params: Promise<{ sl
   return (
     <Shell template="inner">
       <IndustryDetail ind={ind} related={getRelatedIndustries(all, ind)} />
-      <TextTicker />
     </Shell>
   );
 }

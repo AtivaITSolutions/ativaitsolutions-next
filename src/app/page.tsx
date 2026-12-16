@@ -5,13 +5,16 @@ import { Projects } from "@/components/sections/Projects";
 import { OurProducts } from "@/components/sections/Products";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Partners } from "@/components/sections/Partners";
-import { Showreel } from "@/components/sections/Showreel";
+// Temporarily hidden until we have our own showreel video. Unhide: restore this
+// import and the <Showreel /> below.
+// import { Showreel } from "@/components/sections/Showreel";
 import { Awards } from "@/components/sections/Awards";
 import { Process } from "@/components/sections/Process";
-import { Pricing } from "@/components/sections/Pricing";
+// Pricing now lives on its own /pricing page. Temporarily hidden from the home
+// page. Unhide: restore this import and the <Pricing /> below.
+// import { Pricing } from "@/components/sections/Pricing";
 import { Faq } from "@/components/sections/Faq";
 import { Blog } from "@/components/sections/Blog";
-import { TextTicker } from "@/components/sections/TextTicker";
 import { Contact } from "@/components/sections/Contact";
 
 /** Framer "Home" page (augiA20Il), sections in the same order as the canvas. */
@@ -24,13 +27,12 @@ export default function Home() {
       <OurProducts />
       <Testimonials />
       <Partners />
-      <Showreel />
+      {/* <Showreel /> temporarily hidden until our own video is ready */}
       <Awards />
       <Process />
-      <Pricing />
+      {/* <Pricing /> moved to its own /pricing page */}
       <Faq />
       <Blog />
-      <TextTicker />
       <Contact />
     </Shell>
   );

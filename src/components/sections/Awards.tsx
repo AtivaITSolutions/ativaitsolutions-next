@@ -3,37 +3,32 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { Minus, Plus } from "@phosphor-icons/react";
-import { img, ease } from "@/lib/framer";
+import { ease } from "@/lib/framer";
 import { Caption } from "@/components/ui/Bits";
 
 const AWARDS = [
   {
-    org: "Awwwards",
-    name: "(01) 3 x Nominated Agency of the year",
-    image: "5fpUUVAUfBB1gjG3aVe7fsrNVvo.png",
-    desc: "Modern, responsive, and user-friendly websites designed to engage visitors and drive conversions.",
-    tags: ["Website design", "Best agency of the year"],
+    org: "Rotary Club of Miami Airport",
+    short: "Rotary Club",
+    year: "2020 - 2021",
+    name: "The Rising Star Award",
+    image: "/awards/rising-star.webp",
+    desc: [
+      "Thrilled and honoured to be named the Rotary Rising Star Award winner. Grateful for the support of an incredible community that believes in the power of service and positive change.",
+      "Keeping our representatives cheerful and our clients fulfilled with the work are the fundamental keys that have taken this association to a higher level.",
+    ],
   },
   {
-    org: "Dribbble",
-    name: "(02) Featured in Dribbble Top Picks 2024",
-    image: "99y1qNcL3hbvOjNs2z7519sVH5k.png",
-    desc: "Recognized for our bold and minimal design direction that pushes visual storytelling in web and product experiences.",
-    tags: ["Visual Identity", "UI Exploration"],
-  },
-  {
-    org: "CSS Design Award",
-    name: "(03) Site of the Day x2 — 2023–2024",
-    image: "hOYYghFy3d8Kp8pSsEKO9CZ5Rg.png",
-    desc: "Awarded twice for sites that merge advanced interaction with performance-first thinking — responsive, fast, and delightful.",
-    tags: ["CSS Design Awards", "Interaction Design"],
-  },
-  {
-    org: "The FWA",
-    name: "(04) FWA Winner — Digital Innovation 2024",
-    image: "hFwLxGR8MSwj7ZzlOQapD5fxyM.png",
-    desc: "Honored for building a boundary-pushing digital experience that blends immersive visuals with purposeful functionality",
-    tags: ["Innovation", "Creative Tech"],
+    org: "Rotary Miami Airport",
+    short: "Rotary Miami",
+    year: "July 2024",
+    name: "Certificate of Achievement",
+    image: "/awards/rotary-certificate.webp",
+    desc: [
+      "This certificate is proudly presented to Disha Thakkar in recognition of her outstanding IT visionary excellence.",
+      "Presented by Hema Sharma (Secretary 23-24) and Darshana Jodatti (President 23-24).",
+      "Specializing in on-page and off-page SEO, content optimization and data-driven strategies, her team has successfully managed SEO campaigns for diverse industries, delivering measurable results and increased ROI. By staying ahead of industry trends and using the latest tools, they ensure that clients' websites not only rank higher but also keep a competitive edge in their markets, with a passion for analytics and a commitment to long-term results.",
+    ],
   },
 ];
 
@@ -50,7 +45,7 @@ function AwardCard({ a, open, onToggle }: { a: (typeof AWARDS)[number]; open: bo
       style={{ gap: open ? 48 : 0 }}
     >
       <motion.div layout="position" className="flex w-full items-center gap-3">
-        <p className="t-p16-lh20-m hidden w-full max-w-[170px] flex-1 text-black-60 md:block">{a.org}</p>
+        <p className="t-p16-lh20-m hidden w-full max-w-[170px] flex-1 text-black-60 md:block">{a.short}</p>
         <motion.h6
           className="t-h6-24 flex-1 text-dark-black"
           initial={{ opacity: 0 }}
@@ -77,26 +72,27 @@ function AwardCard({ a, open, onToggle }: { a: (typeof AWARDS)[number]; open: bo
           >
             <div className="flex w-full flex-col items-start gap-[49px] xl:flex-row xl:pl-[182px]">
               <motion.div
-                className="h-[239px] w-full shrink-0 rounded-xl bg-cover bg-center md:w-[395px]"
-                style={{ backgroundImage: `url(${img(a.image)})` }}
+                className="flex h-[239px] w-full shrink-0 items-center justify-center overflow-hidden rounded-xl md:w-[395px]"
+                style={{ backgroundColor: "rgba(0,0,0,0.04)" }}
                 initial={{ opacity: 0, x: 118 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ type: "tween", ease: ease.framer as unknown as [number, number, number, number], duration: 0.6, delay: 0.2 }}
-              />
-              <div className="flex w-full flex-1 flex-col items-start gap-8">
-                <p className="t-p16-lh24-r w-full max-w-[431px] text-black-70">{a.desc}</p>
-                <motion.div
-                  className="flex w-full flex-wrap items-center gap-2 overflow-hidden md:flex-nowrap"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ type: "tween", ease: ease.framer as unknown as [number, number, number, number], duration: 0.6, delay: 0.4 }}
-                >
-                  {a.tags.map((t) => (
-                    <span key={t} className="flex items-center justify-center rounded-[100px] border border-black-10 p-4">
-                      <span className="t-p14-lh20-m text-black-70">{t}</span>
-                    </span>
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={a.image} alt={a.name} className="h-full w-full object-contain p-3" />
+              </motion.div>
+              <div className="flex w-full flex-1 flex-col items-start gap-6">
+                <div className="flex w-full max-w-[460px] flex-col items-start gap-4">
+                  {a.desc.map((line) => (
+                    <p key={line} className="t-p16-lh24-r text-black-70">
+                      {line}
+                    </p>
                   ))}
-                </motion.div>
+                </div>
+                <div className="flex w-full max-w-[460px] flex-col items-start gap-1 border-t border-black-10 pt-5">
+                  <p className="t-p14-lh20-m text-dark-black">{a.org}</p>
+                  <p className="t-p14-lh20-m text-black-50">{a.year}</p>
+                </div>
               </div>
             </div>
           </motion.div>
@@ -112,7 +108,7 @@ export function Awards() {
   return (
     <section className="flex w-full max-w-[1920px] flex-col items-start overflow-hidden px-[15px] pt-[120px] md:px-[30px] md:pt-[150px] xl:px-[60px] xl:pt-[216px] xl:pb-[108px]">
       <div className="flex w-full flex-col items-start gap-[60px] xl:gap-20">
-        <Caption>Our achivements</Caption>
+        <Caption>Awards and achievements</Caption>
         <motion.div
           className="flex w-full flex-col items-center gap-3"
           initial={{ opacity: 0, y: 100 }}
@@ -121,7 +117,7 @@ export function Awards() {
           transition={{ type: "tween", ease: [0.4, 0, 0.2, 1], duration: 0.8, delay: 0.2 }}
         >
           {AWARDS.map((a, k) => (
-            <AwardCard key={a.org} a={a} open={open === k} onToggle={() => setOpen(open === k ? null : k)} />
+            <AwardCard key={a.name} a={a} open={open === k} onToggle={() => setOpen(open === k ? null : k)} />
           ))}
         </motion.div>
       </div>
